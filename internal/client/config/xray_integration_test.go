@@ -10,20 +10,17 @@ import (
 	"time"
 
 	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/proto"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/xray/xraytest"
 )
-
-// xrayImage is the official image, the tag the brief pins for every test that
-// needs a real xray (research §2.2).
-const xrayImage = "ghcr.io/xtls/xray-core:latest"
 
 // TestIntegrationXrayAcceptsGeneratedConfig feeds generated configs to the real
 // `xray -test`, the same check spec §4 step 3 runs before every restart: if the
 // core rejects what this package generates, mon-client would sit on the old
 // revision forever with a configError.
 //
-// It uses the `xray` binary when there is one and the official image otherwise,
-// and skips when neither is available; CI runs it with the image.
+// CI requires the real binary from the same pinned image as mon-client.
 func TestIntegrationXrayAcceptsGeneratedConfig(t *testing.T) {
+	bin := xraytest.RealBinary(t)
 	cases := []struct {
 		name    string
 		targets []proto.Target
@@ -52,43 +49,24 @@ func TestIntegrationXrayAcceptsGeneratedConfig(t *testing.T) {
 			if err != nil {
 				t.Fatalf("BuildXray: %v", err)
 			}
-			runXrayTest(t, cfg)
+			runXrayTest(t, bin, cfg)
 		})
 	}
 }
 
 // runXrayTest writes cfg to a temp file and runs `xray -test -c` on it.
-func runXrayTest(t *testing.T, cfg []byte) {
+func runXrayTest(t *testing.T, bin string, cfg []byte) {
 	t.Helper()
 
-	dir := t.TempDir()
-	// The image runs as a non-root user, so the bind mount and its parent
-	// have to be readable by it.
-	for _, d := range []string{filepath.Dir(dir), dir} {
-		if err := os.Chmod(d, 0o755); err != nil {
-			t.Fatalf("chmod %s: %v", d, err)
-		}
-	}
-	path := filepath.Join(dir, "xray.json")
-	if err := os.WriteFile(path, cfg, 0o644); err != nil {
+	path := filepath.Join(t.TempDir(), "xray.json")
+	if err := os.WriteFile(path, cfg, 0o600); err != nil {
 		t.Fatalf("write config: %v", err)
 	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Minute)
 	defer cancel()
 
-	var cmd *exec.Cmd
-	switch {
-	case hasXrayBinary():
-		cmd = exec.CommandContext(ctx, "xray", "-test", "-c", path)
-	case hasXrayImage(ctx, t):
-		cmd = exec.CommandContext(ctx, "docker", "run", "--rm", "--network", "none",
-			"-v", dir+":/cfg:ro", xrayImage, "-test", "-c", "/cfg/xray.json")
-	default:
-		t.Skipf("neither an `xray` binary on PATH nor docker with %s is available; "+
-			"run `docker pull %s` to enable this test", xrayImage, xrayImage)
-	}
-
+	cmd := exec.CommandContext(ctx, bin, "-test", "-c", path)
 	out, err := cmd.CombinedOutput()
 	if err != nil {
 		t.Fatalf("%s failed: %v\n%s", strings.Join(cmd.Args, " "), err, out)
@@ -96,28 +74,4 @@ func runXrayTest(t *testing.T, cfg []byte) {
 	if !strings.Contains(string(out), "Configuration OK") {
 		t.Errorf("xray -test did not report Configuration OK:\n%s", out)
 	}
-}
-
-func hasXrayBinary() bool {
-	_, err := exec.LookPath("xray")
-	return err == nil
-}
-
-// hasXrayImage reports whether docker can run the image, pulling it once when
-// it is not in the local store yet.
-func hasXrayImage(ctx context.Context, t *testing.T) bool {
-	t.Helper()
-	if _, err := exec.LookPath("docker"); err != nil {
-		return false
-	}
-	if err := exec.CommandContext(ctx, "docker", "image", "inspect", xrayImage).Run(); err == nil {
-		return true
-	}
-	t.Logf("pulling %s", xrayImage)
-	out, err := exec.CommandContext(ctx, "docker", "pull", xrayImage).CombinedOutput()
-	if err != nil {
-		t.Logf("docker pull %s failed: %v\n%s", xrayImage, err, out)
-		return false
-	}
-	return true
 }

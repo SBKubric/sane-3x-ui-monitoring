@@ -16,10 +16,8 @@
 # ========================================================
 
 # --- Stage: xray — только источник бинаря, ничего не собираем здесь.
-# Пиннить на латест сознательно: BRIEF §1 фиксирует ghcr.io/xtls/xray-core:latest
-# = Xray 26.3.27 как версию, с которой проверялась остальная реализация
-# mon-client (research §2.2, BRIEF-client.md §1 "xray").
-FROM ghcr.io/xtls/xray-core:latest AS xray
+# Xray 26.12.22; use the same immutable manifest as the real-core tests.
+FROM ghcr.io/xtls/xray-core@sha256:79bff179bca033e4ffd65b44ff194561330e1514ebf55a9da44aadd6a195afb7 AS xray
 
 # ========================================================
 # Stage: builder — компилирует mon-client. В отличие от mon-server,
