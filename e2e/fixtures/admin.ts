@@ -34,7 +34,7 @@ export async function loginAs(page: Page, username: string, password: string): P
  * produces. This is the one CSS this file uses, and it is still keyed by
  * data-testid, never by class names or DOM position.
  */
-export function fieldInput(page: Page, testId: string): Locator {
+export function fieldInput(page: Page | Locator, testId: string): Locator {
   return page.locator(`input[data-testid="${testId}"], [data-testid="${testId}"] input`).first();
 }
 
