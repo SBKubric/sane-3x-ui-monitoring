@@ -10,7 +10,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/clock"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/clock"
 )
 
 // tRef is the fixed instant every retention test measures "old" and "fresh"

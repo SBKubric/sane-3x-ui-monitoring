@@ -1,6 +1,7 @@
 package store
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"slices"
@@ -50,6 +51,24 @@ func openTestStore(t *testing.T) *Store {
 		t.Fatalf("Open: %v", err)
 	}
 	return s
+}
+
+func TestSQLiteEngineVersion(t *testing.T) {
+	s := openTestStore(t)
+	var version string
+	if err := s.DB.Raw("SELECT sqlite_version()").Scan(&version).Error; err != nil {
+		t.Fatalf("query SQLite version: %v", err)
+	}
+	var major, minor, patch int
+	if _, err := fmt.Sscanf(version, "%d.%d.%d", &major, &minor, &patch); err != nil {
+		t.Fatalf("parse SQLite version %q: %v", version, err)
+	}
+	// go-sqlite3 v1.14.53, the first version fixed for GHSA-mm5h-fpwx-37fx,
+	// bundles SQLite 3.54.1. Check the linked engine, not just go.mod.
+	if slices.Compare([]int{major, minor, patch}, []int{3, 54, 1}) < 0 {
+		t.Fatalf("SQLite %s; need at least 3.54.1", version)
+	}
+	t.Logf("SQLite %s", version)
 }
 
 type sqliteObject struct {

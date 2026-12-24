@@ -9,9 +9,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/clock"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/registry"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/store"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/clock"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/registry"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/store"
 )
 
 // maxNonceLen bounds the `n` query parameter (spec §7.5, protocol §5.2): a

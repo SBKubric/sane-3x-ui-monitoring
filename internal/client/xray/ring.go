@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/clock"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/clock"
 )
 
 // RingLines is how many stderr lines mon-client keeps from the child xray

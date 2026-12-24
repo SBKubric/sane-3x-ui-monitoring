@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/config"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/config"
 )
 
 // checkConf is a .conf the parser accepts; the cases below vary one line.

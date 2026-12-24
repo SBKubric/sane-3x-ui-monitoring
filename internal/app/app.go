@@ -17,16 +17,16 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/admin"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/api"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/clock"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/config"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/panel"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/registry"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/state"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/store"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/tg"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/tlsx"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/admin"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/api"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/clock"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/config"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/panel"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/registry"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/state"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/store"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/tg"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/tlsx"
 )
 
 // ShutdownGrace is how long Run (and cmd/mon-server, which builds its own

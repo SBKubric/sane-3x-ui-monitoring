@@ -8,8 +8,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/config"
-	"github.com/SBKubric/3ax-ui-monitoring/web"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/config"
+	"github.com/SBKubric/sane-3x-ui-monitoring/web"
 )
 
 // assetMaxAge is how long a browser may cache the embedded Vue/antd bundles

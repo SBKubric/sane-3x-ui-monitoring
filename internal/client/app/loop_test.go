@@ -12,13 +12,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/api"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/heartbeat"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/probe"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/proto"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/servertest"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/state"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/clock"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/api"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/heartbeat"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/probe"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/proto"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/servertest"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/state"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/clock"
 )
 
 // fakeApplier stands in for step 8's config applier: it records every

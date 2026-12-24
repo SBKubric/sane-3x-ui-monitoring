@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/registry"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/store"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/registry"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/store"
 )
 
 var keyAwgInner = registry.TargetKey{InboundKind: store.InboundKindAwg, InboundID: 0, Path: "inner:core-1"}

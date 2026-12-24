@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/probe"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/proto"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/probe"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/proto"
 )
 
 // fakeResolver answers host lookups from a table and records every name it

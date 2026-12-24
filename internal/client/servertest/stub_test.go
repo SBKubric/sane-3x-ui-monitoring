@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/api"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/proto"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/api"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/proto"
 )
 
 func decodeJSON(resp *http.Response, out any) error {

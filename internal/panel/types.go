@@ -15,7 +15,7 @@
 // is ignored, never rejected.
 package panel
 
-import "github.com/SBKubric/3ax-ui-monitoring/internal/store"
+import "github.com/SBKubric/sane-3x-ui-monitoring/internal/store"
 
 // RequiredContract is the monitoring contract version mon-server speaks,
 // matched exactly (decisions #80 п. 9, #61 п. 5): the panel and mon-server

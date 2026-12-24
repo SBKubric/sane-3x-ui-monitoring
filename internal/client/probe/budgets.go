@@ -15,7 +15,7 @@ package probe
 import (
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/proto"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/proto"
 )
 
 // Spec §5 defaults: the probe parameters mon-client falls back to when the

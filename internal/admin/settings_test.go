@@ -10,10 +10,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/panel"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/panel/paneltest"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/store"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/tg"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/panel"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/panel/paneltest"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/store"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/tg"
 )
 
 // settingsBody reads the Settings page's GET payload into the same shape the

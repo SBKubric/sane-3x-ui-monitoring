@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/clock"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/clock"
 )
 
 // Retention windows (spec §3: "Ретеншн (job раз в час)"). Each is how long a

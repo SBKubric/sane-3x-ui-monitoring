@@ -10,7 +10,7 @@ import (
 
 	"golang.org/x/crypto/curve25519"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/config"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/config"
 )
 
 // keypair mints a Curve25519 keypair in the two spellings this test needs:

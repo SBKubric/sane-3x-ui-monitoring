@@ -12,7 +12,7 @@
 // "decided" and "told the panel" loses nothing (spec §4 step 4).
 package state
 
-import "github.com/SBKubric/3ax-ui-monitoring/internal/registry"
+import "github.com/SBKubric/sane-3x-ui-monitoring/internal/registry"
 
 // HeartbeatRequest is the POST /v1/heartbeat body (protocol §5.3). Unknown
 // fields are tolerated on decode, as the protocol requires of both sides;
