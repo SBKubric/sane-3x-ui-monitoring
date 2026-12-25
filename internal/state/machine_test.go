@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/clock"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/store"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/clock"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/store"
 )
 
 // testThresholds are spec §9.4's defaults, the values the transition table

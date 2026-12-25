@@ -22,11 +22,11 @@ import (
 
 	"golang.org/x/term"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/app"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/clock"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/config"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/store"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/tg"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/app"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/clock"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/config"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/store"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/tg"
 )
 
 // defaultConfigPath is the bootstrap file spec §2 names; overridable with

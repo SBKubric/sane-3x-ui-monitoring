@@ -10,7 +10,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/registry"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/registry"
 )
 
 // registerMaxBodyBytes bounds a POST /v1/register body (protocol §1's JSON

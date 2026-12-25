@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/proto"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/proto"
 )
 
 const (

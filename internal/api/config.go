@@ -8,8 +8,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/registry"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/store"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/registry"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/store"
 )
 
 // ClientAuthenticator is what RequireClientToken needs from the registry.

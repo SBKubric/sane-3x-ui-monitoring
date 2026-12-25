@@ -4,18 +4,10 @@
   },
   "protocol": "vless",
   "settings": {
-    "vnext": [
-      {
-        "address": "front.example.com",
-        "port": 8443,
-        "users": [
-          {
-            "encryption": "none",
-            "id": "8c1ef5c2-2c09-4f3a-93f2-3b5c1a4d6e70"
-          }
-        ]
-      }
-    ]
+    "address": "front.example.com",
+    "encryption": "none",
+    "id": "8c1ef5c2-2c09-4f3a-93f2-3b5c1a4d6e70",
+    "port": 8443
   },
   "streamSettings": {
     "network": "ws",

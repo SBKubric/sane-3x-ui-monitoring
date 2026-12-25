@@ -1,4 +1,4 @@
-MODULE  := github.com/SBKubric/3ax-ui-monitoring
+MODULE  := github.com/SBKubric/sane-3x-ui-monitoring
 VERSION := $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 LDFLAGS := -X $(MODULE)/internal/config.version=$(VERSION) -X $(MODULE)/internal/version.version=$(VERSION)
 

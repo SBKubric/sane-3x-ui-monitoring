@@ -10,7 +10,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/clock"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/clock"
 )
 
 // SessionTTL is how long one admin UI login lasts (spec §9.1: "cookie-сессия

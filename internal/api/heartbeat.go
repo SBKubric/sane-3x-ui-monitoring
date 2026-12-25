@@ -8,8 +8,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/state"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/store"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/state"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/store"
 )
 
 // maxHeartbeatBody bounds the POST /v1/heartbeat body at 1 MiB. A

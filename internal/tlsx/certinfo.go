@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/config"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/config"
 )
 
 // CertInfo is what the admin UI's read-only "TLS & admin" tab shows about

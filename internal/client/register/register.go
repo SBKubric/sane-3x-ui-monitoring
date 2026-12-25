@@ -21,10 +21,10 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/api"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/proto"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/state"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/clock"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/api"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/proto"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/state"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/clock"
 )
 
 // pairingCodeAlphabet is spec §3's `[A-Z2-9]` — every uppercase letter plus

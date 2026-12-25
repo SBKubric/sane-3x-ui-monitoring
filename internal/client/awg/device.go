@@ -21,7 +21,7 @@ import (
 
 	"github.com/amnezia-vpn/amneziawg-go/v3/device"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/config"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/config"
 )
 
 // initiationMark is the substring amneziawg-go logs every time it sends a

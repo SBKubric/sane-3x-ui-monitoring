@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/servertest"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/state"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/servertest"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/state"
 )
 
 // clearEnv unsets MON_SERVER_URL so a value exported in the shell running

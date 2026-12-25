@@ -21,9 +21,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/config"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/probe"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/proto"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/config"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/probe"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/proto"
 	"gvisor.dev/gvisor/pkg/tcpip/adapters/gonet"
 )
 

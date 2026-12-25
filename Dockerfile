@@ -4,7 +4,7 @@
 # toolchain, not just the Go compiler (architecture brief §1: "gorm +
 # gorm.io/driver/sqlite (mattn, CGO)").
 # ========================================================
-FROM golang:1.26-bookworm AS builder
+FROM golang:1.26.12-bookworm@sha256:d82c8c8dab5c865232fec0667bc1d1e7796800739ec1cac0c9ba88dd744adeb0 AS builder
 WORKDIR /src
 
 ARG VERSION=dev
@@ -17,7 +17,7 @@ RUN go mod download
 COPY . .
 
 ENV CGO_ENABLED=1
-RUN go build -ldflags "-X github.com/SBKubric/3ax-ui-monitoring/internal/config.version=$VERSION" \
+RUN go build -ldflags "-X github.com/SBKubric/sane-3x-ui-monitoring/internal/config.version=$VERSION" \
     -o /out/mon-server ./cmd/mon-server
 
 # ========================================================

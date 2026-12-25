@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/clock"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/clock"
 )
 
 // TestRingEvictsOldest pins the window of spec §5: the 501st line pushes the

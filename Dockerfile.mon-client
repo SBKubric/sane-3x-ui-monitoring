@@ -16,10 +16,8 @@
 # ========================================================
 
 # --- Stage: xray — только источник бинаря, ничего не собираем здесь.
-# Пиннить на латест сознательно: BRIEF §1 фиксирует ghcr.io/xtls/xray-core:latest
-# = Xray 26.3.27 как версию, с которой проверялась остальная реализация
-# mon-client (research §2.2, BRIEF-client.md §1 "xray").
-FROM ghcr.io/xtls/xray-core:latest AS xray
+# Xray 26.12.22; use the same immutable manifest as the real-core tests.
+FROM ghcr.io/xtls/xray-core@sha256:79bff179bca033e4ffd65b44ff194561330e1514ebf55a9da44aadd6a195afb7 AS xray
 
 # ========================================================
 # Stage: builder — компилирует mon-client. В отличие от mon-server,
@@ -27,7 +25,7 @@ FROM ghcr.io/xtls/xray-core:latest AS xray
 # "mon-client has no sqlite"), поэтому CGO_ENABLED=0 и статический бинарь —
 # нормально и даже проще runtime-образа.
 # ========================================================
-FROM golang:1.26-bookworm AS builder
+FROM golang:1.26.12-bookworm@sha256:d82c8c8dab5c865232fec0667bc1d1e7796800739ec1cac0c9ba88dd744adeb0 AS builder
 WORKDIR /src
 
 ARG VERSION=dev
@@ -40,7 +38,7 @@ RUN go mod download
 COPY . .
 
 ENV CGO_ENABLED=0
-RUN go build -ldflags "-X github.com/SBKubric/3ax-ui-monitoring/internal/version.version=$VERSION" \
+RUN go build -ldflags "-X github.com/SBKubric/sane-3x-ui-monitoring/internal/version.version=$VERSION" \
     -o /out/mon-client ./cmd/mon-client
 
 # ========================================================

@@ -17,7 +17,7 @@ import (
 )
 
 // version is stamped by the release build via
-// -ldflags "-X github.com/SBKubric/3ax-ui-monitoring/internal/config.version=<tag>"
+// -ldflags "-X github.com/SBKubric/sane-3x-ui-monitoring/internal/config.version=<tag>"
 // (spec §11). "dev" marks a binary built without that flag, e.g. every
 // local `go build`.
 var version = "dev"

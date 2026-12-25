@@ -10,15 +10,69 @@
 package xraytest
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"sync"
 	"testing"
+	"time"
 )
+
+const (
+	// RealVersion is the version exercised by the compatibility tests.
+	RealVersion = "26.12.22"
+	realImage   = "ghcr.io/xtls/xray-core@sha256:79bff179bca033e4ffd65b44ff194561330e1514ebf55a9da44aadd6a195afb7"
+)
+
+// RealBinary copies the executable out of the pinned image without running
+// a container. Tests launch it directly as a child (loopback only for SOCKS).
+// XRAY_TEST_BIN allows using that same binary inside an offline test runner.
+func RealBinary(t *testing.T) string {
+	t.Helper()
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	bin := os.Getenv("XRAY_TEST_BIN")
+	if bin == "" {
+		out, err := exec.CommandContext(ctx, "docker", "image", "inspect", "--format", "{{.Id}}", realImage).CombinedOutput()
+		if err != nil {
+			if os.Getenv("XRAY_TEST_REQUIRED") != "" {
+				t.Fatalf("pinned Xray unavailable: %v: %s", err, out)
+			}
+			t.Skipf("pull %s or set XRAY_TEST_BIN to run real Xray tests: %v", realImage, err)
+		}
+		out, err = exec.CommandContext(ctx, "docker", "create", "--pull=never", "--network=none", realImage).CombinedOutput()
+		if err != nil {
+			t.Fatalf("docker create Xray: %v: %s", err, out)
+		}
+		id := strings.TrimSpace(string(out))
+		t.Cleanup(func() {
+			ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+			defer cancel()
+			if out, err := exec.CommandContext(ctx, "docker", "rm", id).CombinedOutput(); err != nil {
+				t.Errorf("remove Xray fixture container: %v: %s", err, out)
+			}
+		})
+		bin = filepath.Join(t.TempDir(), "xray")
+		if out, err := exec.CommandContext(ctx, "docker", "cp", id+":/usr/local/bin/xray", bin).CombinedOutput(); err != nil {
+			t.Fatalf("copy pinned Xray: %v: %s", err, out)
+		}
+	}
+	bin, err := filepath.Abs(bin)
+	if err != nil {
+		t.Fatal(err)
+	}
+	out, err := exec.CommandContext(ctx, bin, "version").CombinedOutput()
+	fields := strings.Fields(string(out))
+	if err != nil || len(fields) < 2 || fields[0] != "Xray" || fields[1] != RealVersion {
+		t.Fatalf("want Xray %s, got %v: %s", RealVersion, err, out)
+	}
+	return bin
+}
 
 // Script is the "fake" section of a fakexray config, handed to the binary
 // out of band through the FAKEXRAY_SCRIPT environment variable.

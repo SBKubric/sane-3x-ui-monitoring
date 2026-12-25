@@ -10,10 +10,10 @@ import (
 
 	"gorm.io/gorm"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/clock"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/panel"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/panel/paneltest"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/store"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/clock"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/panel"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/panel/paneltest"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/store"
 )
 
 // statsFixture is one Buckets over a real temp-file store, a fake clock and

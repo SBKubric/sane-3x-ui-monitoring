@@ -7,7 +7,7 @@ import (
 
 	"github.com/amnezia-vpn/amneziawg-go/v3/device"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/config"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/config"
 )
 
 // checkEndpoint stands in for a host-name Endpoint during Check. It is

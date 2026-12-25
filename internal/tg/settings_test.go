@@ -9,7 +9,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/store"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/store"
 )
 
 // countingHandler is a slog.Handler that counts every record it receives,

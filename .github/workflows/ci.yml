@@ -14,6 +14,7 @@ permissions:
 env:
     # mattn/go-sqlite3 (gorm.io/driver/sqlite) is cgo, same as the panel.
     CGO_ENABLED: 1
+    XRAY_TEST_REQUIRED: "1"
 
 jobs:
     check:
@@ -51,10 +52,11 @@ jobs:
 
             # internal/client/xray checks the child-process contract against
             # the real binary (exit 23 + an error line on a bad config); the
-            # test skips when docker is unavailable, so pull the image here to
-            # make sure CI actually runs it.
+            # test and config validation both require the pinned core in CI.
             - name: Pull the xray image used by the mon-client tests
-              run: docker pull ghcr.io/xtls/xray-core:latest
+              run: |
+                  image=$(awk '$1 == "FROM" && $4 == "xray" { print $2 }' Dockerfile.mon-client)
+                  docker pull "$image"
 
             # internal/client/awg holds a real AmneziaWG handshake against
             # this image (spec §9's open question). The test skips without

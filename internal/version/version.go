@@ -8,7 +8,7 @@
 package version
 
 // version is stamped by the release build via
-// -ldflags "-X github.com/SBKubric/3ax-ui-monitoring/internal/version.version=<tag>"
+// -ldflags "-X github.com/SBKubric/sane-3x-ui-monitoring/internal/version.version=<tag>"
 // (Makefile LDFLAGS). "dev" is what every non-release build reports —
 // `go build ./...` in CI included — so an unstamped binary is unmistakable
 // in a heartbeat or a `version` command's output.

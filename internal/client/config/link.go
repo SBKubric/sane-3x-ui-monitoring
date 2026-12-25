@@ -14,6 +14,7 @@
 package config
 
 import (
+	"bytes"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
@@ -97,23 +98,19 @@ func parseVLESS(link string) (map[string]any, string, int, error) {
 		enc = vals[0]
 	}
 
-	user := map[string]any{"id": id, "encryption": enc}
+	// The flat one-endpoint settings work with both the baseline and the
+	// pinned core; Xray 26.12.22 rejects the old nested outbound arrays.
+	settings := map[string]any{"address": addr, "port": port, "id": id, "encryption": enc}
 	if flow := q.Get("flow"); flow != "" {
-		user["flow"] = flow
+		settings["flow"] = flow
 	}
 	stream, err := buildStream(q)
 	if err != nil {
 		return nil, "", 0, err
 	}
 	out := map[string]any{
-		"protocol": "vless",
-		"settings": map[string]any{
-			"vnext": []any{map[string]any{
-				"address": addr,
-				"port":    port,
-				"users":   []any{user},
-			}},
-		},
+		"protocol":       "vless",
+		"settings":       settings,
 		"streamSettings": stream,
 		"mux":            muxOff(),
 	}
@@ -126,6 +123,18 @@ func parseVMess(link string) (map[string]any, string, int, error) {
 	raw, err := decodeBase64(strings.TrimPrefix(link[len("vmess"):], "://"))
 	if err != nil {
 		return nil, "", 0, fmt.Errorf("vmess link is not base64: %w", err)
+	}
+	// Xray's VMess account has no alter ID. Check the original JSON token
+	// so that float64 underflow cannot turn a nonzero aid into zero.
+	var fields vmessAidFields
+	if err := json.Unmarshal(raw, &fields); err != nil {
+		return nil, "", 0, fmt.Errorf("vmess link is not JSON: %w", err)
+	}
+	if fields.duplicate {
+		return nil, "", 0, errors.New("vmess link has duplicate aid")
+	}
+	if fields.aid != nil && !isZeroVMessAid(fields.aid) {
+		return nil, "", 0, errors.New("vmess link has unsupported aid (must be omitted or zero)")
 	}
 	var obj map[string]any
 	if err := json.Unmarshal(raw, &obj); err != nil {
@@ -143,11 +152,6 @@ func parseVMess(link string) (map[string]any, string, int, error) {
 	if id == "" {
 		return nil, "", 0, errors.New("vmess link has no id (uuid)")
 	}
-	user := map[string]any{"id": id, "security": orDefault(jsonString(obj["scy"]), "auto")}
-	if aid, err := jsonInt(obj["aid"]); err == nil && aid > 0 {
-		user["alterId"] = aid
-	}
-
 	// The base64 object uses the vmess field names (net/type/host/path/tls/…);
 	// translate them to the same query keys buildStream understands so that
 	// every protocol shares one transport/security mapping.
@@ -177,16 +181,76 @@ func parseVMess(link string) (map[string]any, string, int, error) {
 	out := map[string]any{
 		"protocol": "vmess",
 		"settings": map[string]any{
-			"vnext": []any{map[string]any{
-				"address": addr,
-				"port":    port,
-				"users":   []any{user},
-			}},
+			"address":  addr,
+			"port":     port,
+			"id":       id,
+			"security": orDefault(jsonString(obj["scy"]), "auto"),
 		},
 		"streamSettings": stream,
 		"mux":            muxOff(),
 	}
 	return out, addr, port, nil
+}
+
+// vmessAidFields inspects only top-level aid keys, before a map can collapse
+// duplicates. UnmarshalJSON receives a complete, syntax-checked JSON value.
+type vmessAidFields struct {
+	aid       json.RawMessage
+	duplicate bool
+}
+
+func (f *vmessAidFields) UnmarshalJSON(raw []byte) error {
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	dec.UseNumber()
+	opening, err := dec.Token()
+	if err != nil || opening != json.Delim('{') {
+		// Leave non-object input to the normal VMess decoder.
+		return err
+	}
+	var ignored json.RawMessage
+	for dec.More() {
+		key, err := dec.Token()
+		if err != nil {
+			return err
+		}
+		value := &ignored
+		if key == "aid" {
+			if f.aid != nil {
+				f.duplicate = true
+				return nil
+			}
+			value = &f.aid
+		}
+		// Consume a whole value; nested keys never count as top-level aid.
+		if err := dec.Decode(value); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// isZeroVMessAid is called only with a valid JSON token. Strings use the
+// share link's decimal-integer spelling; numbers may use JSON exponents.
+func isZeroVMessAid(raw json.RawMessage) bool {
+	switch raw[0] {
+	case '"':
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return false
+		}
+		if len(value) > 0 && (value[0] == '+' || value[0] == '-') {
+			value = value[1:]
+		}
+		return value != "" && strings.Trim(value, "0") == ""
+	case '-', '0':
+		magnitude := string(raw)
+		if exp := strings.IndexAny(magnitude, "eE"); exp >= 0 {
+			magnitude = magnitude[:exp]
+		}
+		return !strings.ContainsAny(magnitude, "123456789")
+	default:
+		return false
+	}
 }
 
 // parseTrojan maps trojan://password@host:port?… (panel: genTrojanLink).
@@ -206,11 +270,9 @@ func parseTrojan(link string) (map[string]any, string, int, error) {
 	out := map[string]any{
 		"protocol": "trojan",
 		"settings": map[string]any{
-			"servers": []any{map[string]any{
-				"address":  addr,
-				"port":     port,
-				"password": password,
-			}},
+			"address":  addr,
+			"port":     port,
+			"password": password,
 		},
 		"streamSettings": stream,
 		"mux":            muxOff(),
@@ -248,12 +310,10 @@ func parseShadowsocks(link string) (map[string]any, string, int, error) {
 	out := map[string]any{
 		"protocol": "shadowsocks",
 		"settings": map[string]any{
-			"servers": []any{map[string]any{
-				"address":  addr,
-				"port":     port,
-				"method":   method,
-				"password": password,
-			}},
+			"address":  addr,
+			"port":     port,
+			"method":   method,
+			"password": password,
 		},
 		"streamSettings": stream,
 		"mux":            muxOff(),

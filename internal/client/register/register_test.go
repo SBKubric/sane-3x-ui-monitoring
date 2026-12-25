@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/api"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/servertest"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/state"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/clock"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/api"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/servertest"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/state"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/clock"
 )
 
 // --- NewPairingCode ------------------------------------------------------
