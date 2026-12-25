@@ -12,8 +12,8 @@ import (
 
 	"github.com/caddyserver/certmagic"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/config"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/tlsx/tlsxtest"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/config"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/tlsx/tlsxtest"
 )
 
 // errBoom is a sentinel error for tests that only care that Manage

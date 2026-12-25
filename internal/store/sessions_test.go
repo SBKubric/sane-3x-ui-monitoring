@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/clock"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/clock"
 )
 
 // fakeStore is openTestStore with a Fake clock installed, so every

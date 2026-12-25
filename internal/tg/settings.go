@@ -5,7 +5,7 @@ import (
 	"log/slog"
 	"sync"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/store"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/store"
 )
 
 // CredentialsSource is the seam NewFromSettings depends on instead of a

@@ -32,19 +32,11 @@
       },
       "protocol": "vless",
       "settings": {
-        "vnext": [
-          {
-            "address": "198.51.100.10",
-            "port": 443,
-            "users": [
-              {
-                "encryption": "none",
-                "flow": "xtls-rprx-vision",
-                "id": "8c1ef5c2-2c09-4f3a-93f2-3b5c1a4d6e70"
-              }
-            ]
-          }
-        ]
+        "address": "198.51.100.10",
+        "encryption": "none",
+        "flow": "xtls-rprx-vision",
+        "id": "8c1ef5c2-2c09-4f3a-93f2-3b5c1a4d6e70",
+        "port": 443
       },
       "streamSettings": {
         "network": "tcp",
@@ -66,13 +58,9 @@
       },
       "protocol": "trojan",
       "settings": {
-        "servers": [
-          {
-            "address": "198.51.100.20",
-            "password": "s3cr3t-p4ssw0rd",
-            "port": 443
-          }
-        ]
+        "address": "198.51.100.20",
+        "password": "s3cr3t-p4ssw0rd",
+        "port": 443
       },
       "streamSettings": {
         "grpcSettings": {

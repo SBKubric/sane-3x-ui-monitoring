@@ -21,7 +21,7 @@ import (
 	"path/filepath"
 	"sync"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/proto"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/proto"
 )
 
 // MaxCycles is spec §6's buffer bound ("≤ 60 циклов, старые вытесняются").

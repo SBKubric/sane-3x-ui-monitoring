@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/clock"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/store"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/clock"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/store"
 )
 
 // Thresholds are spec §7.2's knobs in the units the machine reasons in.

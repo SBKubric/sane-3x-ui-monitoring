@@ -10,9 +10,9 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/config"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/proto"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/xray"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/config"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/proto"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/xray"
 )
 
 // Diagnoser is the probe's read-only view of the xray child's stderr

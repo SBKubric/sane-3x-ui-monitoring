@@ -5,8 +5,8 @@ import (
 
 	"gorm.io/gorm"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/registry"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/store"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/registry"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/store"
 )
 
 // applyDerived keeps the targets a mon-client holds without probing them

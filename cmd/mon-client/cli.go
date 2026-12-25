@@ -18,16 +18,16 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/api"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/app"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/awg"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/heartbeat"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/probe"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/register"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/state"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/xray"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/clock"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/version"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/api"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/app"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/awg"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/heartbeat"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/probe"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/register"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/state"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/xray"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/clock"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/version"
 )
 
 // hooks are this package's test seams, threaded through runCtx as a

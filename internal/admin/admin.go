@@ -21,12 +21,12 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/clock"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/config"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/panel"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/registry"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/store"
-	"github.com/SBKubric/3ax-ui-monitoring/web"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/clock"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/config"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/panel"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/registry"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/store"
+	"github.com/SBKubric/sane-3x-ui-monitoring/web"
 )
 
 // PanelStatus is the little the admin UI needs from the panel poll loop: the

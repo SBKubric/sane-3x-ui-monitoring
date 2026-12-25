@@ -18,7 +18,7 @@ import (
 
 	"github.com/caddyserver/certmagic"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/config"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/config"
 )
 
 // h2AndHTTP1 are the ALPN protocols the listener itself needs, independent

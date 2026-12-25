@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/config"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/probe"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/proto"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/config"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/probe"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/proto"
 )
 
 // silent keeps the one-line-per-probe log (spec §7) out of the test output

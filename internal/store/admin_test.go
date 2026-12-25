@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/clock"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/clock"
 )
 
 // TestAdmin_SetThenCheck checks the basic happy path: after `admin set`, the

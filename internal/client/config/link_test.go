@@ -2,6 +2,7 @@ package config
 
 import (
 	"encoding/base64"
+	"reflect"
 	"strings"
 	"testing"
 )
@@ -33,6 +34,92 @@ const (
 // vmessLink is the panel's buildVmessLink: "vmess://" + base64(JSON).
 func vmessLink() string {
 	return "vmess://" + base64.StdEncoding.EncodeToString([]byte(vmessJSON))
+}
+
+func TestParseVMessAlterID(t *testing.T) {
+	want, wantAddr, wantPort, err := ParseLink(vmessLink())
+	if err != nil {
+		t.Fatalf("parse baseline VMess link: %v", err)
+	}
+	for _, tc := range []struct {
+		name, field string
+		reject      bool
+	}{
+		{"absent", "", false},
+		{"nested aid only", `"extra":{"aid":4,"aid":"5"},`, false},
+		{"numeric zero", `"aid":0,`, false},
+		{"escaped zero key with nested aid", `"a\u0069d":0,"extra":[{"aid":4},"aid"],`, false},
+		{"string zero", `"aid":"0",`, false},
+		{"signed string zero", `"aid":"+00",`, false},
+		{"exponent zero", `"aid":-0.00e+9999,`, false},
+		{"numeric nonzero", `"aid":4,`, true},
+		{"string nonzero", `"aid":"4",`, true},
+		{"negative", `"aid":-1,`, true},
+		{"fraction", `"aid":0.01,`, true},
+		{"underflow", `"aid":1e-9999,`, true},
+		{"overflow", `"aid":1e9999,`, true},
+		{"malformed string", `"aid":"synthetic-value-not-for-logs",`, true},
+		{"null", `"aid":null,`, true},
+		{"boolean", `"aid":false,`, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			raw := strings.Replace(vmessJSON, `"aid":"0",`, tc.field, 1)
+			link := "vmess://" + base64.StdEncoding.EncodeToString([]byte(raw))
+			out, addr, port, err := ParseLink(link)
+			if tc.reject {
+				const wantErr = "vmess link has unsupported aid (must be omitted or zero)"
+				if err == nil || err.Error() != wantErr {
+					t.Errorf("expected only the safe aid diagnostic %q", wantErr)
+				}
+				if out != nil || addr != "" || port != 0 {
+					t.Error("invalid aid produced an outbound or endpoint")
+				}
+				return
+			}
+			if err != nil || !reflect.DeepEqual(out, want) || addr != wantAddr || port != wantPort {
+				t.Fatal("omitted or zero aid did not preserve the baseline outbound and endpoint")
+			}
+		})
+	}
+}
+
+func TestParseVMessDuplicateAlterID(t *testing.T) {
+	for _, tc := range []struct{ name, fields string }{
+		{"nonzero then zero", `"aid":4,"aid":"0",`},
+		{"zero then nonzero", `"aid":"0","aid":4,`},
+		{"two zeros", `"aid":0,"aid":"0",`},
+		{"escaped equivalent key", `"aid":"synthetic-value-not-for-logs","a\u0069d":0,`},
+		{"escaped equivalent key first", `"\u0061id":0,"aid":0,`},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			raw := strings.Replace(vmessJSON, `"aid":"0",`, tc.fields, 1)
+			link := "vmess://" + base64.StdEncoding.EncodeToString([]byte(raw))
+			out, addr, port, err := ParseLink(link)
+			const wantErr = "vmess link has duplicate aid"
+			if err == nil || err.Error() != wantErr {
+				t.Errorf("expected only the safe duplicate aid diagnostic %q", wantErr)
+			}
+			if out != nil || addr != "" || port != 0 {
+				t.Error("duplicate aid produced an outbound or endpoint")
+			}
+		})
+	}
+}
+
+func TestParseVMessAlterIDInvalidJSON(t *testing.T) {
+	duplicate := strings.Replace(vmessJSON, `"aid":"0",`, `"aid":0,"aid":"0",`, 1)
+	for _, tc := range []struct{ name, raw string }{
+		{"malformed nested member", strings.TrimSuffix(duplicate, "}") + `,"extra":[}`},
+		{"trailing value", duplicate + ` {}`},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			link := "vmess://" + base64.StdEncoding.EncodeToString([]byte(tc.raw))
+			out, addr, port, err := ParseLink(link)
+			if err == nil || !strings.HasPrefix(err.Error(), "vmess link is not JSON:") || out != nil || addr != "" || port != 0 {
+				t.Fatal("expected invalid JSON diagnostic and no outbound or endpoint")
+			}
+		})
+	}
 }
 
 // TestParseLinkGolden pins the outbound JSON of one link per protocol against
@@ -113,8 +200,7 @@ func TestParseLinkDefaults(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ParseLink: %v", err)
 	}
-	users := out["settings"].(map[string]any)["vnext"].([]any)[0].(map[string]any)["users"].([]any)
-	if got := users[0].(map[string]any)["encryption"]; got != "none" {
+	if got := out["settings"].(map[string]any)["encryption"]; got != "none" {
 		t.Errorf("encryption = %v, want \"none\"", got)
 	}
 	reality := out["streamSettings"].(map[string]any)["realitySettings"].(map[string]any)

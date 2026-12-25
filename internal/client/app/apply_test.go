@@ -11,12 +11,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/config"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/probe"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/proto"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/state"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/xray"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/xray/xraytest"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/config"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/probe"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/proto"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/state"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/xray"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/xray/xraytest"
 )
 
 // TestMain removes the fake xray binary xraytest built for this package's

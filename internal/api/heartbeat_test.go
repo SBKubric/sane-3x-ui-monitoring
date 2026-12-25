@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/state"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/store"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/state"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/store"
 )
 
 // stubEngine is a scriptable stand-in for *state.Engine: the handler's job

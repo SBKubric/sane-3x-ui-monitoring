@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/config"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/tlsx/tlsxtest"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/config"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/tlsx/tlsxtest"
 )
 
 // TestInspectCert_Files: "files" mode reads the operator's own certificate

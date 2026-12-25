@@ -3,8 +3,8 @@ package heartbeat
 import (
 	"context"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/api"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/proto"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/api"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/proto"
 )
 
 // Send posts one heartbeat (protocol §5.3) and returns mon-server's

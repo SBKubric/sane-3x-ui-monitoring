@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/panel"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/store"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/panel"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/store"
 )
 
 // withMaterial gives the config builder something to build from, so a test

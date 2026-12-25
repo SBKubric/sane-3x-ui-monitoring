@@ -11,9 +11,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/panel"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/panel/paneltest"
-	"github.com/SBKubric/3ax-ui-monitoring/internal/store"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/panel"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/panel/paneltest"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/store"
 )
 
 // contractInbounds is the pair of inbounds the contract's own §4.1 example

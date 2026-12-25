@@ -18,7 +18,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/SBKubric/3ax-ui-monitoring/internal/client/proto"
+	"github.com/SBKubric/sane-3x-ui-monitoring/internal/client/proto"
 )
 
 // maxBodyBytes bounds every response body this client reads (architecture
