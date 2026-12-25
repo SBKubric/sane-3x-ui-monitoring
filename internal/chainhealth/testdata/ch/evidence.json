@@ -1,0 +1,25 @@
+{
+  "contractVersion": "1.0.0",
+  "asOf": "2026-12-24T00:02:00Z",
+  "freshFrom": "2026-12-24T00:01:00Z",
+  "sources": {
+    "a-down":{"chainId":"A","effectiveRevision":"9007199254740993","localTargetId":"7","kind":"SERVICE_ROUTE","trusted":true,"observedAt":"2026-12-24T00:01:00Z","health":"DOWN","reason":"CONFIRMED_FAILURE"},
+    "b-up":{"chainId":"B","effectiveRevision":"9007199254740993","localTargetId":"7","kind":"SERVICE_ROUTE","trusted":true,"observedAt":"2026-12-24T00:01:20Z","health":"UP","reason":"PROBE_OK"},
+    "b-old-down":{"chainId":"B","effectiveRevision":"9007199254740993","localTargetId":"7","kind":"SERVICE_ROUTE","trusted":true,"observedAt":"2026-12-24T00:01:19.999999999Z","health":"DOWN","reason":"CONFIRMED_FAILURE"},
+    "a-old-up":{"chainId":"A","effectiveRevision":"9007199254740993","localTargetId":"7","kind":"SERVICE_ROUTE","trusted":true,"observedAt":"2026-12-24T00:00:59.999999999Z","health":"UP","reason":"PROBE_OK"},
+    "a-untrusted-down":{"chainId":"A","effectiveRevision":"9007199254740993","localTargetId":"7","kind":"SERVICE_ROUTE","trusted":false,"observedAt":"2026-12-24T00:01:30Z","health":"DOWN","reason":"CONFIRMED_FAILURE"},
+    "a-future-down":{"chainId":"A","effectiveRevision":"9007199254740993","localTargetId":"7","kind":"SERVICE_ROUTE","trusted":true,"observedAt":"2026-12-24T00:02:00.000000001Z","health":"DOWN","reason":"CONFIRMED_FAILURE"},
+    "a-direct-diagnostic":{"chainId":"A","effectiveRevision":"9007199254740993","localTargetId":"9","kind":"DIAGNOSTIC","trusted":true,"observedAt":"2026-12-24T00:01:40Z","health":"UP","reason":"PROBE_OK"}
+  },
+  "cases": [
+    {"name":"Fresh at the inclusive cutoff even with agent offline and newer desired intent","chainId":"A","agentState":"OFFLINE","desiredRevision":"9007199254740994","effectiveRevision":"9007199254740993","monitorAvailable":true,"evidence":["a-down","b-up"],"expected":{"health":"DOWN","observedAt":"2026-12-24T00:01:00Z","reason":"CONFIRMED_FAILURE"}},
+    {"name":"B remains up despite A down, shared local target/revision, and out-of-order B sample","chainId":"B","effectiveRevision":"9007199254740993","monitorAvailable":true,"evidence":["b-up","b-old-down","a-down"],"expected":{"health":"UP","observedAt":"2026-12-24T00:01:20Z","reason":"PROBE_OK"}},
+    {"name":"A monitor offline only makes its earlier trusted observation stale","chainId":"A","effectiveRevision":"9007199254740993","monitorAvailable":false,"evidence":["a-down","b-up"],"expected":{"health":"STALE","observedAt":"2026-12-24T00:01:00Z","reason":"MONITOR_UNAVAILABLE"}},
+    {"name":"A monitor offline does not borrow B evidence","chainId":"A","effectiveRevision":"9007199254740993","monitorAvailable":false,"evidence":["b-up"],"expected":{"health":"UNKNOWN","observedAt":null,"reason":"MONITOR_UNAVAILABLE"}},
+    {"name":"Expired sample one nanosecond before cutoff is stale even when monitoring is reachable","chainId":"A","effectiveRevision":"9007199254740993","monitorAvailable":true,"evidence":["a-old-up"],"expected":{"health":"STALE","observedAt":"2026-12-24T00:00:59.999999999Z","reason":"STALE_SAMPLE"}},
+    {"name":"Fresh sample on previous effective revision cannot validate a new topology","chainId":"B","effectiveRevision":"9007199254740994","monitorAvailable":true,"evidence":["b-up"],"expected":{"health":"UNKNOWN","observedAt":null,"reason":"NO_SAMPLE"}},
+    {"name":"Direct diagnostic success alone cannot establish service route UP","chainId":"A","effectiveRevision":"9007199254740993","monitorAvailable":true,"evidence":["a-direct-diagnostic"],"expected":{"health":"UNKNOWN","observedAt":null,"reason":"NO_SAMPLE"}},
+    {"name":"Future or untrusted sample does not count as DOWN","chainId":"A","effectiveRevision":"9007199254740993","monitorAvailable":true,"evidence":["a-untrusted-down","a-future-down"],"expected":{"health":"UNKNOWN","observedAt":null,"reason":"UNTRUSTED_SAMPLE"}},
+    {"name":"Agent applied assertion without effective revision is not route proof","chainId":"A","agentState":"ASSIGNED","agentAppliedRevision":"9007199254740993","effectiveRevision":null,"monitorAvailable":true,"evidence":["a-down"],"expected":{"health":"UNKNOWN","observedAt":null,"reason":"NO_SAMPLE"}}
+  ]
+}

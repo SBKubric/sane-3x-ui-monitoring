@@ -1,0 +1,82 @@
+{
+  "contractVersion": "1.0.0",
+  "schema": "HealthPage",
+  "cases": [
+    {
+      "name": "A confirmed down; B up with independently measured capacity and verified egress",
+      "wire": "{\"asOf\":\"2026-12-24T00:02:00Z\",\"items\":[{\"activeEdgeId\":\"d0000000-0000-4000-8000-000000000003\",\"capacityObserved\":{\"observedAt\":null,\"reason\":\"NO_SAMPLE\",\"value\":null},\"chainId\":\"d0000000-0000-4000-8000-000000000001\",\"desiredRevision\":\"9007199254740995\",\"effectiveRevision\":\"9007199254740993\",\"health\":\"DOWN\",\"observedAt\":\"2026-12-24T00:01:00Z\",\"reason\":\"CONFIRMED_FAILURE\",\"scope\":\"CHAIN\",\"verifiedRegion\":{\"observedAt\":null,\"reason\":\"UNTRUSTED_SAMPLE\",\"value\":null}},{\"activeEdgeId\":\"d0000000-0000-4000-8000-000000000004\",\"capacityObserved\":{\"observedAt\":\"2026-12-24T00:00:53Z\",\"reason\":null,\"value\":{\"downBps\":\"200000000\",\"upBps\":\"100000000\"}},\"chainId\":\"d0000000-0000-4000-8000-000000000002\",\"desiredRevision\":\"9007199254740993\",\"effectiveRevision\":\"9007199254740993\",\"health\":\"UP\",\"observedAt\":\"2026-12-24T00:01:20Z\",\"reason\":\"PROBE_OK\",\"scope\":\"CHAIN\",\"verifiedRegion\":{\"observedAt\":\"2026-12-24T00:00:59.123456789Z\",\"reason\":null,\"value\":\"FI\"}}],\"nextCursor\":null,\"revision\":\"17\"}"
+    },
+    {
+      "name": "No trusted evidence is unknown; monitor silence after trusted observation is stale",
+      "wire": "{\"asOf\":\"2026-12-24T00:02:00Z\",\"items\":[{\"activeEdgeId\":null,\"capacityObserved\":{\"observedAt\":null,\"reason\":\"NO_SAMPLE\",\"value\":null},\"chainId\":\"d0000000-0000-4000-8000-000000000001\",\"desiredRevision\":\"1\",\"effectiveRevision\":null,\"health\":\"UNKNOWN\",\"observedAt\":null,\"reason\":\"NO_SAMPLE\",\"scope\":\"CHAIN\",\"verifiedRegion\":{\"observedAt\":null,\"reason\":\"NO_SAMPLE\",\"value\":null}},{\"activeEdgeId\":null,\"capacityObserved\":{\"observedAt\":\"2026-12-24T00:00:00Z\",\"reason\":\"STALE_SAMPLE\",\"value\":null},\"chainId\":\"d0000000-0000-4000-8000-000000000002\",\"desiredRevision\":\"2\",\"effectiveRevision\":\"1\",\"health\":\"STALE\",\"observedAt\":\"2026-12-24T00:01:00Z\",\"reason\":\"MONITOR_UNAVAILABLE\",\"scope\":\"CHAIN\",\"verifiedRegion\":{\"observedAt\":null,\"reason\":\"NO_SAMPLE\",\"value\":null}}],\"nextCursor\":null,\"revision\":\"18\"}"
+    },
+    {
+      "name": "Fresh partial health without egress or capacity claim",
+      "wire": "{\"asOf\":\"2026-12-24T00:02:00Z\",\"items\":[{\"activeEdgeId\":null,\"capacityObserved\":{\"observedAt\":null,\"reason\":\"NO_SAMPLE\",\"value\":null},\"chainId\":\"d0000000-0000-4000-8000-000000000001\",\"desiredRevision\":\"1\",\"effectiveRevision\":\"1\",\"health\":\"DEGRADED\",\"observedAt\":\"2026-12-24T00:01:00Z\",\"reason\":\"PARTIAL_FAILURE\",\"scope\":\"CHAIN\",\"verifiedRegion\":{\"observedAt\":null,\"reason\":\"NO_SAMPLE\",\"value\":null}}],\"nextCursor\":\"fixture-opaque-cursor\",\"revision\":\"19\"}"
+    },
+    {
+      "name": "Authorized query may return an empty page",
+      "wire": "{\"asOf\":\"2026-12-24T00:02:00Z\",\"items\":[],\"nextCursor\":null,\"revision\":\"19\"}"
+    },
+    {
+      "name": "Agent registration state is not health",
+      "wire": "{\"items\":[{\"health\":\"PENDING_APPROVAL\"}],\"nextCursor\":null,\"asOf\":\"2026-12-24T00:02:00Z\",\"revision\":\"18\"}",
+      "reject": "enum", "path": ["items", 0, "health"]
+    },
+    {
+      "name": "Confirmed down cannot come from monitor silence",
+      "wire": "{\"items\":[{\"activeEdgeId\":null,\"capacityObserved\":{\"observedAt\":null,\"reason\":\"NO_SAMPLE\",\"value\":null},\"chainId\":\"d0000000-0000-4000-8000-000000000001\",\"desiredRevision\":\"1\",\"effectiveRevision\":\"1\",\"health\":\"DOWN\",\"observedAt\":\"2026-12-24T00:01:00Z\",\"reason\":\"MONITOR_UNAVAILABLE\",\"scope\":\"CHAIN\",\"verifiedRegion\":{\"observedAt\":null,\"reason\":\"NO_SAMPLE\",\"value\":null}}],\"nextCursor\":null,\"asOf\":\"2026-12-24T00:02:00Z\",\"revision\":\"18\"}",
+      "reject": "const", "path": ["items", 0, "reason"]
+    },
+    {
+      "name": "UNKNOWN has no observedAt",
+      "wire": "{\"items\":[{\"health\":\"UNKNOWN\",\"reason\":\"NO_SAMPLE\",\"observedAt\":\"2026-12-24T00:01:00Z\"}],\"nextCursor\":null,\"asOf\":\"2026-12-24T00:02:00Z\",\"revision\":\"18\"}",
+      "reject": "type", "path": ["items", 0, "observedAt"]
+    },
+    {
+      "name": "STALE must retain the trusted sample timestamp",
+      "wire": "{\"items\":[{\"health\":\"STALE\",\"reason\":\"STALE_SAMPLE\",\"observedAt\":null}],\"nextCursor\":null,\"asOf\":\"2026-12-24T00:02:00Z\",\"revision\":\"18\"}",
+      "reject": "type", "path": ["items", 0, "observedAt"]
+    },
+    {
+      "name": "Missing capacity cannot be encoded as zero in either direction",
+      "wire": "{\"items\":[{\"capacityObserved\":{\"observedAt\":null,\"reason\":\"NO_SAMPLE\",\"value\":{\"downBps\":\"0\",\"upBps\":\"0\"}}}],\"nextCursor\":null,\"asOf\":\"2026-12-24T00:02:00Z\",\"revision\":\"18\"}",
+      "reject": "type", "path": ["items", 0, "capacityObserved", "observedAt"]
+    },
+    {
+      "name": "Impossible calendar time is invalid",
+      "wire": "{\"items\":[],\"nextCursor\":null,\"asOf\":\"2026-02-31T00:02:00Z\",\"revision\":\"18\"}",
+      "reject": "format", "path": ["asOf"]
+    },
+    {
+      "name": "Revision cannot round through numeric JSON",
+      "wire": "{\"items\":[{\"desiredRevision\":9007199254740993}],\"nextCursor\":null,\"asOf\":\"2026-12-24T00:02:00Z\",\"revision\":\"18\"}",
+      "reject": "type", "path": ["items", 0, "desiredRevision"]
+    },
+    {
+      "name": "A summary does not carry raw diagnostics or agent state",
+      "wire": "{\"items\":[{\"health\":\"UNKNOWN\",\"agentState\":\"PENDING_APPROVAL\",\"nextHop\":\"bridge.fixture.invalid\",\"monToken\":\"fixture-not-a-token\"}],\"nextCursor\":null,\"asOf\":\"2026-12-24T00:02:00Z\",\"revision\":\"18\"}",
+      "reject": "additionalProperties", "path": ["items", 0]
+    },
+    {
+      "name": "No egress IP inside verification observation",
+      "wire": "{\"items\":[{\"verifiedRegion\":{\"observedAt\":\"2026-12-24T00:00:00Z\",\"reason\":null,\"value\":\"FI\",\"egressIp\":\"192.0.2.1\"}}],\"nextCursor\":null,\"asOf\":\"2026-12-24T00:02:00Z\",\"revision\":\"18\"}",
+      "reject": "additionalProperties", "path": ["items", 0, "verifiedRegion"]
+    },
+    {
+      "name": "An edge node ID cannot be a host or an address",
+      "wire": "{\"items\":[{\"activeEdgeId\":\"edge.fixture.invalid\"}],\"nextCursor\":null,\"asOf\":\"2026-12-24T00:02:00Z\",\"revision\":\"18\"}",
+      "reject": "oneOf", "path": ["items", 0, "activeEdgeId"]
+    },
+    {
+      "name": "Fleet page does not assert global outage",
+      "wire": "{\"items\":[],\"health\":\"DOWN\",\"nextCursor\":null,\"asOf\":\"2026-12-24T00:02:00Z\",\"revision\":\"18\"}",
+      "reject": "additionalProperties", "path": []
+    },
+    {
+      "name": "Duplicate member rejected before schema validation",
+      "wire": "{\"items\":[],\"nextCursor\":null,\"asOf\":\"2026-12-24T00:02:00Z\",\"revision\":\"18\",\"revision\":\"19\"}",
+      "reject": "json"
+    }
+  ]
+}
