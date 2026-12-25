@@ -41,9 +41,14 @@ services:
       - -c
       - |
         set -e
+        # In live mode /v1/probe is reached from panel's Xray, not localhost.
+        if [ "$$MON_PUBLIC_IP" = auto ]; then
+          MON_PUBLIC_IP=$$(hostname -i)
+          export MON_PUBLIC_IP
+        fi
         openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 1 \
           -keyout "$$MON_TLS_KEY" -out "$$MON_TLS_CERT" \
-          -subj /CN=127.0.0.1 -addext subjectAltName=IP:127.0.0.1,DNS:mon-server
+          -subj "/CN=$$MON_PUBLIC_IP" -addext "subjectAltName=IP:$$MON_PUBLIC_IP,DNS:mon-server"
         cp "$$MON_TLS_CERT" /certs/mon-server.pem
         chmod 644 /certs/mon-server.pem
         /app/mon-server admin set "$$E2E_USERNAME"
@@ -105,8 +110,39 @@ services:
       # so every `make e2e` starts from an unregistered box.
       - /var/lib/mon-client
 
+  # Opt-in only. Use live/run.sh: the overlay isolates the real pair too.
+  panel:
+    profiles: [live]
+    # sane-3x-ui v1.9.1, peeled release tag. See live/README.md.
+    build:
+      context: https://github.com/SBKubric/sane-3x-ui.git#c5f3d7274c5de735bac5beed6860375504411151
+    entrypoint: [/bin/sh, /start-panel.sh]
+    networks: [live]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 1.0
+    mem_limit: 768m
+    environment:
+      TZ: UTC
+      XUI_ENABLE_FAIL2BAN: "false"
+    volumes:
+      - /etc/x-ui
+      - ./live/start-panel.sh:/start-panel.sh:ro
+      - panel-bootstrap:/run/m95
+    healthcheck:
+      test: [CMD, curl, -fsS, --cacert, /run/m95/panel.pem, "https://127.0.0.1:2053/"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+
+networks:
+  live:
+    internal: true
+
 # Named because two services share it; anonymous volumes cannot be. `make
 # e2e`'s teardown is `down -v`, which removes it along with the anonymous
 # ones, so no certificate survives a run.
 volumes:
   e2e-certs:
+  panel-bootstrap:
