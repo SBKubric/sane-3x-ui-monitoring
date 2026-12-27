@@ -1,0 +1,54 @@
+{
+  "contractVersion": "1.0.0",
+  "withoutEffectiveRevision": {
+    "activeEdgeId": null,
+    "capacityObserved": {"observedAt": null, "reason": "NO_SAMPLE", "value": null},
+    "chainId": "d0000000-0000-4000-8000-000000000001",
+    "desiredRevision": "8",
+    "effectiveRevision": null,
+    "health": "UNKNOWN",
+    "observedAt": null,
+    "reason": "NO_SAMPLE",
+    "scope": "CHAIN",
+    "verifiedRegion": {"observedAt": null, "reason": "NO_SAMPLE", "value": null}
+  },
+  "withEffectiveRevision": {
+    "activeEdgeId": "d0000000-0000-4000-8000-000000000009",
+    "capacityObserved": {"observedAt": "2026-12-24T00:01:00Z", "reason": null, "value": {"downBps": "200000000", "upBps": "100000000"}},
+    "chainId": "d0000000-0000-4000-8000-000000000001",
+    "desiredRevision": "8",
+    "effectiveRevision": "7",
+    "health": "UNKNOWN",
+    "observedAt": null,
+    "reason": "MONITOR_UNAVAILABLE",
+    "scope": "CHAIN",
+    "verifiedRegion": {"observedAt": "2026-12-24T00:00:00Z", "reason": null, "value": "FI"}
+  },
+  "oneFieldPoisons": [
+    {
+      "name": "No active edge before effective topology",
+      "field": "activeEdgeId", "value": "d0000000-0000-4000-8000-000000000009",
+      "errorPath": ["activeEdgeId"]
+    },
+    {
+      "name": "No verified egress value before effective topology",
+      "field": "verifiedRegion", "value": {"observedAt": "2026-12-24T00:00:00Z", "reason": null, "value": "FI"},
+      "errorPath": ["verifiedRegion", "value"]
+    },
+    {
+      "name": "No measured capacity before effective topology",
+      "field": "capacityObserved", "value": {"observedAt": "2026-12-24T00:01:00Z", "reason": null, "value": {"downBps": "200000000", "upBps": "100000000"}},
+      "errorPath": ["capacityObserved", "value"]
+    },
+    {
+      "name": "No stale egress observation timestamp before effective topology",
+      "field": "verifiedRegion", "value": {"observedAt": "2026-12-24T00:00:00Z", "reason": "STALE_SAMPLE", "value": null},
+      "errorPath": ["verifiedRegion", "observedAt"]
+    },
+    {
+      "name": "No stale capacity observation timestamp before effective topology",
+      "field": "capacityObserved", "value": {"observedAt": "2026-12-24T00:01:00Z", "reason": "STALE_SAMPLE", "value": null},
+      "errorPath": ["capacityObserved", "observedAt"]
+    }
+  ]
+}
