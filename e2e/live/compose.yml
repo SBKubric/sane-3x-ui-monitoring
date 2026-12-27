@@ -1,0 +1,49 @@
+# Overlay on ../docker-compose.yml; relative paths start in e2e/.
+x-isolated: &isolated
+  networks: [live]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  cpus: 1.0
+  mem_limit: 512m
+
+services:
+  mon-server:
+    <<: *isolated
+    ports: !reset []
+    environment:
+      MON_PUBLIC_IP: auto
+      MON_LISTEN: ":8443"
+      E2E_USERNAME: e2e
+      MON_ADMIN_PASSWORD: e2e-password
+    healthcheck:
+      test: [CMD, curl, -fsSk, "https://127.0.0.1:8443/healthz"]
+
+  mon-client:
+    <<: *isolated
+    environment:
+      MON_SERVER_URL: https://mon-server:8443
+    command: [run]
+    # Docker seeds this fresh volume from the client's image before the
+    # one-off browser starts. Neither service can change the binary.
+    volumes:
+      - probe-bin:/usr/local/bin:ro
+
+  playwright:
+    <<: *isolated
+    image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+    working_dir: /suite
+    environment:
+      NODE_EXTRA_CA_CERTS: /run/m95/panel.pem
+    mem_limit: 1g
+    shm_size: 256m
+    volumes:
+      - ./fixtures:/suite/fixtures:ro
+      - ./live:/suite/live:ro
+      - ./node_modules:/suite/node_modules:ro
+      - panel-bootstrap:/run/m95:ro
+      - probe-bin:/probe-bin:ro
+      - e2e-certs:/certs:ro
+    command: [node_modules/.bin/playwright, test, -c, live/playwright.config.ts, panel.spec.ts]
+
+volumes:
+  probe-bin:
