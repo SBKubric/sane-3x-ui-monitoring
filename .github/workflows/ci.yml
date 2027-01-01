@@ -1,12 +1,8 @@
 name: CI
 
 on:
-    push:
-        branches:
-            - main
-        tags-ignore:
-            - "v*"
     pull_request:
+        types: [opened, synchronize, reopened, edited]
 
 permissions:
     contents: read
@@ -14,7 +10,6 @@ permissions:
 env:
     # mattn/go-sqlite3 (gorm.io/driver/sqlite) is cgo, same as the panel.
     CGO_ENABLED: 1
-    XRAY_TEST_REQUIRED: "1"
 
 jobs:
     check:
@@ -23,6 +18,18 @@ jobs:
         steps:
             - name: Checkout repository
               uses: actions/checkout@v6
+              with:
+                  fetch-depth: 2
+                  persist-credentials: false
+
+            - name: Validate PR route and select checks
+              id: route
+              env:
+                  HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+              run: |
+                  python3 -IB .github/ci/test_route.py
+                  python3 -IB .github/ci/route.py
+                  python3 -IB .github/ci/test_stack_go.py
 
             - name: Set up Go
               uses: actions/setup-go@v6
@@ -30,10 +37,16 @@ jobs:
                   go-version-file: go.mod
                   cache: true
 
+            - name: Test touched packages and smoke controls
+              if: steps.route.outputs.mode == 'stack'
+              run: python3 -IB .github/ci/stack_go.py monitor
+
             - name: Build
+              if: steps.route.outputs.mode == 'full'
               run: go build ./...
 
             - name: Vet
+              if: steps.route.outputs.mode == 'full'
               run: go vet ./...
 
             - name: Check formatting
@@ -46,6 +59,7 @@ jobs:
                   fi
 
             - name: Staticcheck
+              if: steps.route.outputs.mode == 'full'
               run: |
                   go install honnef.co/go/tools/cmd/staticcheck@latest
                   staticcheck ./...
@@ -54,6 +68,7 @@ jobs:
             # the real binary (exit 23 + an error line on a bad config); the
             # test and config validation both require the pinned core in CI.
             - name: Pull the xray image used by the mon-client tests
+              if: steps.route.outputs.mode == 'full'
               run: |
                   image=$(awk '$1 == "FROM" && $4 == "xray" { print $2 }' Dockerfile.mon-client)
                   docker pull "$image"
@@ -62,13 +77,33 @@ jobs:
             # this image (spec §9's open question). The test skips without
             # docker, so pull the image to make sure CI runs it.
             - name: Pull the AmneziaWG image used by the mon-client tests
+              if: steps.route.outputs.mode == 'full'
               run: docker pull amneziavpn/amneziawg-go:latest
 
             - name: Test with the race detector
+              if: steps.route.outputs.mode == 'full'
+              env:
+                  XRAY_TEST_REQUIRED: "1"
               run: go test -race -count=1 ./...
 
             # mon-client generates xray.json itself (spec §4 step 2), so the
             # generated config is checked by the real core (image pulled
             # above), the same `xray -test` mon-client runs before every restart.
             - name: Integration tests against xray-core
+              if: steps.route.outputs.mode == 'full'
+              env:
+                  XRAY_TEST_REQUIRED: "1"
               run: go test -count=1 ./internal/client/config/... -run Integration
+
+            - name: Set up Node for Playwright
+              if: steps.route.outputs.mode == 'full'
+              uses: actions/setup-node@v6
+              with:
+                  node-version: 22
+                  cache: npm
+                  cache-dependency-path: e2e/package-lock.json
+
+            - name: Playwright against isolated Docker images
+              if: steps.route.outputs.mode == 'full'
+              timeout-minutes: 30
+              run: make e2e
